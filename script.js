@@ -91,7 +91,7 @@ function screen({state, entries, votes, session}) {
         c.classList.add("appear");
         const v = c.querySelector("video");
         if (v) { v.muted = false; play(v); }
-      }), 3);
+      }), 1.2);
     }, 5);
   } else {
     const e = list[slide-1];
