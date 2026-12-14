@@ -6,7 +6,7 @@
 <title>The Xmas Oscars</title>
 <link href="https://fonts.googleapis.com/css2?family=Limelight&family=Figtree:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--velvet:#3d0a18;--pine:#0f3b2e;--gold:#e7bd5b;--snow:#fbf6ee;--coalblack:#212121;}
+:root{--velvet:#3d0a18;--pine:#0f3b2e;--gold:#e7bd5b;--snow:#fbf6ee}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;color:var(--snow);font:400 17px/1.5 Figtree,sans-serif;
   background:repeating-linear-gradient(90deg,#0002 0 30px,#fff0 30px 80px),var(--velvet)}
@@ -14,7 +14,7 @@ main{max-width:1200px;margin:auto;padding:20px}
 h1,h2{font-family:Limelight,serif;color:var(--gold);font-weight:400;text-align:center}
 h1{font-size:clamp(2.2rem,6vw,4.5rem);margin:.2em}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-figure{margin:0;background:var(--coalblack);border:2px solid var(--gold);border-radius:10px;overflow:hidden}
+figure{margin:0;background:var(--pine);border:2px solid var(--gold);border-radius:10px;overflow:hidden}
 video,.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#000}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 figcaption{padding:10px;text-align:center;font-weight:700}
@@ -43,6 +43,14 @@ img{transition:opacity 1s}
   65%,85%{transform:scale(1);opacity:1}
   100%{transform:translateX(-60vw) scale(.8);opacity:0}
 }
+.name{font-size:clamp(3rem,9vw,8rem);background:linear-gradient(100deg,var(--gold) 40%,#fff 50%,var(--gold) 60%) 0/300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:stamp .9s cubic-bezier(.2,1.6,.4,1) both,shine 2.5s .9s linear infinite}
+@keyframes stamp{from{transform:scale(3);opacity:0}}
+@keyframes shine{from{background-position:100% 0}to{background-position:0 0}}
+.later{opacity:0}
+.appear{animation:appear 2.5s ease forwards}
+@keyframes appear{from{opacity:0;transform:translateY(60px) scale(.9)}to{opacity:1;transform:none}}
 </style>
 </head>
 <body>

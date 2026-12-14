@@ -81,8 +81,17 @@ function screen({state, entries, votes, session}) {
     later(() => {
       if (!top) return show(h("No votes yet"));
       const won = list.filter(e => count(e) === top);
-      show(h(AWARDS[cat]), ...won.map(e => el("div", {className:"winner"}, card(e, {auto:true}))), h(won.map(e => e.name).join(" and "), true));
-      box.querySelectorAll("video").forEach(v => { v.muted = false; play(v); });
+      const name = el("h1", {className:"name", textContent:won.map(e => e.name).join(" and ")});
+      const cards = won.map(e => {
+        const c = card(e);
+        return el("div", {className:"winner later"}, c);
+      });
+      show(h(AWARDS[cat]), name, ...cards);
+      later(() => cards.forEach(c => {
+        c.classList.add("appear");
+        const v = c.querySelector("video");
+        if (v) { v.muted = false; play(v); }
+      }), 3);
     }, 5);
   } else {
     const e = list[slide-1];
