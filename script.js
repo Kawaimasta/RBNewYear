@@ -1,14 +1,7 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
 
 const SUPABASE_URL = "https://rtfongivmxcfuzehuuto.supabase.co/rest/v1/";
 const SUPABASE_ANON_KEY = "sb_publishable_W321ZqLVUUAQPUlcdhB76Q_VdlZA5XN";
-
-
-
-const form = document.getElementById("note-form");
-const input = document.getElementById("note-input");
-const list = document.getElementById("notes-list");
-
 
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
@@ -159,9 +152,10 @@ async function tick() {
     last = sig;
     app.replaceChildren(...view(d).filter(Boolean));
   } catch (err) {
-    app.textContent = "Can’t reach the database. Check the URL and key in index.html. " + err.message;
+    app.textContent = "Can’t reach the database. Check the URL and key in app.js. " + err.message;
     last = "";
   }
 }
 onhashchange = () => { app.replaceChildren(); last = ""; tick(); };
 tick(); setInterval(tick, 3000);
+
