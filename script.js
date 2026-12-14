@@ -1,11 +1,11 @@
 
 
-const SUPABASE_URL = "https://rtfongivmxcfuzehuuto.supabase.co/rest/v1/";
+const SUPABASE_URL = "https://rtfongivmxcfuzehuuto.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_W321ZqLVUUAQPUlcdhB76Q_VdlZA5XN";
 
 
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const AWARDS = {video:"Best glambot", male:"Best dressed male", female:"Best dressed female"};
+const AWARDS = {video:"Best short film", male:"Best dressed male", female:"Best dressed female"};
 const app = document.getElementById("app");
 let last = "";
 
