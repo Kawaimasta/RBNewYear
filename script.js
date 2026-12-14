@@ -87,7 +87,7 @@ function screen({state, entries, votes, session}) {
   } else {
     const e = list[slide-1];
     if (!e) return [box];
-    show(el("div", {className:"big", textContent:slide}));
+    show(el("div", {className:"big reel", textContent:slide}));
     later(() => {
       const c = card(e);
       show(h(AWARDS[cat] + " contender " + slide), el("div", {className:"winner"}, c));
