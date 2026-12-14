@@ -107,8 +107,9 @@ function vote({state, entries}) {
   if (state.phase !== "vote")
     return [el("h1", {textContent:"Xmas Oscars"}), el("h2", {textContent:"Watch the big screen. Voting opens here."})];
   const key = `pick-${state.round}-${cat}`, pick = localStorage.getItem(key);
+  if (pick) return [el("div", {className:"slide"}, el("h1", {textContent:"You voted! 🎄"}))];
   return [el("h1", {textContent:AWARDS[cat]}), section("", entries.filter(e => e.category === cat), e => {
-    const b = el("button", {textContent:pick === e.id ? "Your vote" : "Vote for " + e.name, disabled:!!pick});
+    const b = el("button", {textContent:"Vote for " + e.name});
     b.onclick = async () => {
       b.disabled = true;
       const {error} = await db.from("votes").insert({voter, category:cat, entry_id:e.id});
