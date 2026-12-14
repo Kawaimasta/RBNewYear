@@ -27,12 +27,22 @@ figure button{width:100%;border-radius:0}
 .winner{max-width:520px;margin:20px auto;box-shadow:0 0 70px var(--gold)}
 form{display:grid;gap:10px;max-width:420px;margin:20px auto}
 .row{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.slide{min-height:92vh;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.big{font:clamp(8rem,30vw,20rem)/1.1 Limelight,serif;color:var(--gold)}
+.drum{animation:shake .15s infinite alternate}
+@keyframes shake{to{transform:rotate(8deg)}}
+.slide .winner{width:min(90vw,45vh);margin:10px}
+.slide .winner:has(.pair){width:min(90vw,90vh)}
+.slide .lineup{width:100%;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.lineup video,.lineup img{max-height:45vh}
+img{transition:opacity 1s}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="/config.js"></script>
 <script src="/script.js"></script>
 </body>
 </html>
