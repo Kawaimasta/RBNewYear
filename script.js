@@ -280,7 +280,7 @@ function host({state, entries, votes, tickets, session}) {
   const left = tickets.filter(t => !t.prize).length;
   const lot = el("section", {},
     el("h2", {textContent:"Lucky draw"}),
-    el("p", {textContent:`${tickets.length} IDs, ${left} not drawn yet. Press Enter on the notebook to draw.`}), ids,
+    el("p", {textContent:`${tickets.length} IDs added, ${tickets.length - left} drawn, ${left} left. Press Enter on the notebook to draw.`}), ids,
     el("div", {className:"row"},
       btn("Add IDs", async () => {
         const list = [...new Set(ids.value.match(/\b\d{5}\b/g) || [])];
@@ -289,11 +289,10 @@ function host({state, entries, votes, tickets, session}) {
         ids.value = ""; check(r); }),
       btn("Lucky draw screen", () => go("lottery", "idle")), btn("Draw lucky person", () => draw("lottery", tickets)),
       btn("Super prize screen", () => go("super", "idle")), btn("Draw SUPER prize", () => draw("super", tickets)),
+      btn("Clear all IDs", async () => { if (confirm("Delete all " + tickets.length + " IDs?"))
+        check(await db.from("tickets").delete().not("id","is",null)); }),
       btn("Reset draws", async () => { if (confirm("Make every ID drawable again?"))
-        check(await db.from("tickets").update({prize:null, drawn_at:null}).not("prize","is",null)); })),
-    el("table", {}, ...tickets.map(t => el("tr", {},
-      el("td", {textContent:t.id}), el("td", {textContent:t.prize === "super" ? "SUPER" : t.prize ? "won" : ""}),
-      el("td", {}, btn("Remove", async () => check(await db.from("tickets").delete().eq("id", t.id))))))));
+        check(await db.from("tickets").update({prize:null, drawn_at:null}).not("prize","is",null)); })));
   const rows = entries.map(e => el("div", {className:"row"},
     el("span", {textContent:`${AWARDS[e.category]}: ${e.name} (${votes.filter(v => v.entry_id === e.id).length} votes)`}),
     el("button", {textContent:"Delete", onclick:async () => {
