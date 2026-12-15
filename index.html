@@ -86,6 +86,11 @@ table{margin:12px auto}td{padding:2px 12px}
 .slide #qr{margin:0;padding:1vh;max-height:34vh}
 #qr img,#qr canvas{max-height:30vh;width:auto!important;height:auto!important}
 .reel5{font-size:min(15vw,22vh)}
+/* Slides use the whole screen: no scrollbar, effects not clipped to a box */
+html:has(.slide){overflow:hidden}
+main:has(>.slide){padding:0;max-width:none}
+.shake{animation:none}
+.shake>*{animation:quake .08s infinite}
 </style>
 </head>
 <body>
