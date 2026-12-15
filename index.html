@@ -15,7 +15,7 @@ h1,h2{font-family:Limelight,serif;color:var(--gold);font-weight:400;text-align:c
 h1{font-size:clamp(2.2rem,6vw,4.5rem);margin:.2em}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
 figure{margin:0;background:var(--pine);border:2px solid var(--gold);border-radius:10px;overflow:hidden}
-video,.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#000}
+video,.thumb,.pair img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:#000}
 .pair{display:grid;grid-template-columns:1fr 1fr;gap:2px}
 figcaption{padding:10px;text-align:center;font-weight:700}
 button,input,select{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid var(--gold);background:var(--snow);color:#222}
@@ -51,13 +51,35 @@ img{transition:opacity 1s}
 .later{opacity:0}
 .appear{animation:appear 2.5s ease forwards}
 @keyframes appear{from{opacity:0;transform:translateY(60px) scale(.9)}to{opacity:1;transform:none}}
+.lot{position:relative;isolation:isolate}
+.digits{flex-wrap:nowrap;gap:12px}
+.reel5{font:clamp(3.5rem,15vw,12rem)/1.2 Limelight,serif;min-width:1.1em;text-align:center;color:var(--gold);
+  background:#000b;border:4px solid var(--gold);border-radius:14px}
+.reel5.spin{filter:blur(3px);animation:flick .08s infinite alternate}
+@keyframes flick{to{color:#fff;transform:translateY(-8px)}}
+.reel5.lock{animation:thump .5s}
+@keyframes thump{from{transform:scale(1.6)}}
+.won .reel5{box-shadow:0 0 70px var(--gold)}
+.super::before{content:"";position:absolute;inset:-60%;z-index:-1;
+  background:repeating-conic-gradient(#ffffff26 0 3deg,#0000 3deg 9deg);animation:rot 8s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.super.won .reel5{background:linear-gradient(90deg,#f0f,#0ff,#ff0,#f0f) 0/300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 1.5s linear infinite}
+.shake{animation:quake .08s infinite}
+@keyframes quake{25%{transform:translate(6px,-4px)}75%{transform:translate(-6px,4px)}}
+.flash{position:fixed;inset:0;background:#fff;pointer-events:none;animation:fl 1.2s forwards}
+@keyframes fl{to{opacity:0}}
+.conf{position:fixed;top:-30px;z-index:9;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+textarea{width:100%;font:inherit;border-radius:8px;border:1px solid var(--gold);padding:8px}
+table{margin:12px auto}td{padding:2px 12px}
 </style>
 </head>
 <body>
 <main id="app"></main>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="/config.js"></script>
-<script src="/script.js"></script>
+<script src="config.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
