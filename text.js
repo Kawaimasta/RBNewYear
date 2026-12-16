@@ -1,31 +1,31 @@
 // All words shown on the website. Edit only the text inside the quotes.
 const T = {
   // Awards
-  award_video: "Шилдэг богино хэмжээний кино",
-  award_male: "Шилдэг эрэгтэй жүжигчин",
-  award_female: "Шилдэг эмэгтэй жүжигчин",
+  award_video: "Best short film",
+  award_male: "Best actor",
+  award_female: "Best actress",
 
   // Big screen
-  title: "Шинэ жилийн Оскар",
-  start: "Шоуг эхлүүлэх",
+  title: "BE THE LEGEND",
+  start: "tonight you are the star!",
   contender: "Нэр дэвшигч",
-  vote_now: "Одоо санал өгнө үү: ",
+  vote_now: "Саналаа өгөөрэй найзуудаа: ",
   closes_in: "Санал хураалт хаагдахад",
-  sign_in_note: "Энэ компьютер дээр #host хуудсаар нэвтэрнэ үү",
-  oscar_goes: "Оскарыг хүртэгч нь…",
+  sign_in_note: "host",
+  oscar_goes: "OSCAR GOES TO.....",
   no_votes: "Санал өгөөгүй байна",
   and: " ба ",
 
   // Guest phones
-  phone_wait: "Том дэлгэц рүү хараарай. Санал хураалт энд нээгдэнэ.",
+  phone_wait: "Том дэлгэц рүү хараарай. Санал хураалт удахгүй нээгдэнэ.",
   voted: "Санал өгсөн! 🎄",
   vote_for: "Санал өгөх: ",
-  vote_failed: "Санал хадгалагдсангүй: ",
+  vote_failed: "Санал хадгалагдсангүй, интернет муу байж магадгүй битгий орилоорой: ",
 
   // Lucky draw and super prize (big screen)
-  lucky: "Азтан тодруулалт",
+  lucky: "Азтан тодруулах",
   super_prize: "СУПЕР ШАГНАЛ",
-  emp_id: "Ажилтны дугаар",
+  emp_id: "ДОМАЙН ДУГААР",
   congrats: "🎉 Баяр хүргэе! 🎉",
   no_ids_left: "Тодруулах дугаар үлдсэнгүй",
 
@@ -36,7 +36,7 @@ const T = {
   sign_in: "Нэвтрэх",
   name: "Нэр",
   character: "Дүрийн зураг ",
-  glambot: "Глэмбот бичлэг ",
+  glambot: "Гламбот бичлэг ",
   guest_photo: "Зочны зураг ",
   upload: "Байршуулах",
   uploading: "Байршуулж байна…",
@@ -65,5 +65,5 @@ const T = {
   confirm_clear_ids: n => `Бүх ${n} дугаарыг устгах уу?`,
   reset_draws: "Тодруулалтыг дахин эхлүүлэх",
   confirm_reset: "Бүх дугаарыг дахин тодруулах боломжтой болгох уу?",
-  db_error: "Мэдээллийн сантай холбогдож чадсангүй: "
+  db_error: "Байжийгарай манайхаа: "
 };
