@@ -162,7 +162,7 @@ function confetti(n) {
 function lottery(kind, id) {
   const sup = kind === "super";
   const box = el("div", {className:"slide lot" + (sup ? " super" : "")});
-  const head = el("h1", {textContent:sup ? "SUPER PRIZE" : "Lucky draw"});
+  const head = el("h1", {textContent:sup ? "Сүпер шагнал" : "Lucky draw"});
   const reels = [0,1,2,3,4].map(() => el("div", {className:"reel5", textContent:"?"}));
   const note = el("h2", {textContent:"Employee ID"});
   box.append(head, note, el("div", {className:"row digits"}, ...reels));
