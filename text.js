@@ -23,7 +23,7 @@ const T = {
   vote_failed: "Санал хадгалагдсангүй, интернет муу байж магадгүй битгий орилоорой: ",
 
   // Lucky draw and super prize (big screen)
-  lucky: "Азтан тодруулах",
+  lucky: "Азтай",
   super_prize: "СУПЕР ШАГНАЛ",
   emp_id: "ДОМАЙН ДУГААР",
   congrats: "🎉 Баяр хүргэе! 🎉",
