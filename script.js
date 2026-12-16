@@ -1,5 +1,5 @@
 const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const AWARDS = {video:"Best Short Film", male:"Best Actor", female:"Best Actress"};
+const AWARDS = {video:T.award_video, male:T.award_male, female:T.award_female};
 const app = document.getElementById("app");
 let last = "";
 
@@ -59,8 +59,8 @@ const qrCode = size => { const q = el("div", {id:"qr"});
   new QRCode(q, {text:location.href.split("#")[0] + "#vote", width:size, height:size}); return q; };
 
 function screen({state, entries, votes, session}) {
-  if (!started) return [el("h1", {textContent:"The Xmas Oscars"}),
-    el("div", {className:"row"}, el("button", {textContent:"Start the show", onclick:() => {
+  if (!started) return [el("h1", {textContent:T.title}),
+    el("div", {className:"row"}, el("button", {textContent:T.start, onclick:() => {
       started = true; document.documentElement.requestFullscreen?.(); last = ""; tick(); }}))];
   const [cat, slide] = where(state);
   if (cat === "lottery" || cat === "super") return lottery(cat, slide);
@@ -69,23 +69,23 @@ function screen({state, entries, votes, session}) {
   const show = (...n) => box.replaceChildren(...n);
   const h = (t, big) => el(big ? "h1" : "h2", {textContent:t});
   const grid = items => el("div", {className:"grid lineup"}, ...items.map(e => card(e, {auto:true})));
-  if (!cat) show(h("The Xmas Oscars", true), qrCode(200));
+  if (!cat) show(h(T.title, true), qrCode(200));
   else if (slide === "title") show(h(AWARDS[cat], true));
-  else if (slide === "vote") show(h("Vote now: " + AWARDS[cat], true), qrCode(340));
+  else if (slide === "vote") show(h(T.vote_now + AWARDS[cat], true), qrCode(340));
   else if (slide === "all") show(h(AWARDS[cat]), grid(list), qrCode(150));
   else if (slide === "count") {
     const num = el("div", {className:"big"});
-    show(h("Voting closes in"), num, qrCode(180));
+    show(h(T.closes_in), num, qrCode(180));
     for (let i = 0; i < 10; i++) later(() => num.textContent = 10-i, i);
-    later(() => session ? go(cat, "result") : show(h("Sign in at #host on this notebook")), 10);
+    later(() => session ? go(cat, "result") : show(h(T.sign_in_note)), 10);
   } else if (slide === "result") {
     const count = e => votes.filter(v => v.entry_id === e.id).length;
     const top = Math.max(0, ...list.map(count));
-    show(h("And the Oscar goes to…", true), el("div", {className:"big drum", textContent:"🥁"}));
+    show(h(T.oscar_goes, true), el("div", {className:"big drum", textContent:"🥁"}));
     later(() => {
-      if (!top) return show(h("No votes yet"));
+      if (!top) return show(h(T.no_votes));
       const won = list.filter(e => count(e) === top);
-      const name = el("h1", {className:"name", textContent:won.map(e => e.name).join(" and ")});
+      const name = el("h1", {className:"name", textContent:won.map(e => e.name).join(T.and)});
       const cards = won.map(e => {
         const c = card(e);
         return el("div", {className:"winner later"}, c);
@@ -103,7 +103,7 @@ function screen({state, entries, votes, session}) {
     show(el("div", {className:"big reel", textContent:slide}));
     later(() => {
       const c = card(e);
-      show(h(AWARDS[cat] + " contender " + slide), el("div", {className:"winner"}, c));
+      show(h(AWARDS[cat] + " · " + T.contender + " " + slide), el("div", {className:"winner"}, c));
       const v = c.querySelector("video");
       if (v) { v.muted = false; v.loop = false; play(v); return; }
       const character = c.querySelectorAll("img")[1];
@@ -118,15 +118,15 @@ function screen({state, entries, votes, session}) {
 function vote({state, entries}) {
   const [cat] = where(state);
   if (state.phase !== "vote")
-    return [el("h1", {textContent:"Xmas Oscars"}), el("h2", {textContent:"Watch the big screen. Voting opens here."})];
+    return [el("h1", {textContent:T.title}), el("h2", {textContent:T.phone_wait})];
   const key = `pick-${state.round}-${cat}`, pick = localStorage.getItem(key);
-  if (pick) return [el("div", {className:"slide"}, el("h1", {textContent:"You voted! 🎄"}))];
+  if (pick) return [el("div", {className:"slide"}, el("h1", {textContent:T.voted}))];
   return [el("h1", {textContent:AWARDS[cat]}), section("", entries.filter(e => e.category === cat), e => {
-    const b = el("button", {textContent:"Vote for " + e.name});
+    const b = el("button", {textContent:T.vote_for + e.name});
     b.onclick = async () => {
       b.disabled = true;
       const {error} = await db.from("votes").insert({voter, category:cat, entry_id:e.id});
-      if (error && error.code !== "23505") { b.disabled = false; return alert("Vote not saved: " + error.message); }
+      if (error && error.code !== "23505") { b.disabled = false; return alert(T.vote_failed + error.message); }
       localStorage.setItem(key, error ? "earlier" : e.id); last = ""; tick();
     };
     return {action:b};
@@ -162,9 +162,9 @@ function confetti(n) {
 function lottery(kind, id) {
   const sup = kind === "super";
   const box = el("div", {className:"slide lot" + (sup ? " super" : "")});
-  const head = el("h1", {textContent:sup ? "Сүпер шагнал" : "Lucky draw"});
+  const head = el("h1", {textContent:sup ? T.super_prize : T.lucky});
   const reels = [0,1,2,3,4].map(() => el("div", {className:"reel5", textContent:"?"}));
-  const note = el("h2", {textContent:"Employee ID"});
+  const note = el("h2", {textContent:T.emp_id});
   box.append(head, note, el("div", {className:"row digits"}, ...reels));
   if (id === "idle") return [box];
   reels.forEach(r => r.classList.add("spin"));
@@ -177,7 +177,7 @@ function lottery(kind, id) {
   }, start + i * gap + (sup && i === 4 ? 1.5 : 0)));
   later(() => {
     box.classList.remove("shake"); box.classList.add("won");
-    note.textContent = "🎉 Congratulations! 🎉"; note.className = "name";
+    note.textContent = T.congrats; note.className = "name";
     confetti(sup ? 220 : 90);
     [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => beep(f, .3), i * 140));
     if (sup) box.append(el("div", {className:"flash"}));
@@ -186,7 +186,7 @@ function lottery(kind, id) {
 }
 async function draw(kind, tickets) {
   const pool = tickets.filter(t => !t.prize);
-  if (!pool.length) return alert("No IDs left to draw");
+  if (!pool.length) return alert(T.no_ids_left);
   const pick = pool[crypto.getRandomValues(new Uint32Array(1))[0] % pool.length];
   const u = await db.from("tickets").update({prize:kind, drawn_at:new Date().toISOString()}).eq("id", pick.id);
   if (u.error) return alert(u.error.message);
@@ -234,71 +234,71 @@ async function upload(original) {
 }
 function host({state, entries, votes, tickets, session}) {
   if (!session) {
-    const email = el("input", {type:"email", placeholder:"Host email", required:true});
-    const pass = el("input", {type:"password", placeholder:"Password", required:true});
-    const f = el("form", {}, email, pass, el("button", {textContent:"Sign in"}));
+    const email = el("input", {type:"email", placeholder:T.email, required:true});
+    const pass = el("input", {type:"password", placeholder:T.password, required:true});
+    const f = el("form", {}, email, pass, el("button", {textContent:T.sign_in}));
     f.onsubmit = async ev => { ev.preventDefault();
       check(await db.auth.signInWithPassword({email:email.value, password:pass.value})); };
-    return [el("h1", {textContent:"Host"}), f];
+    return [el("h1", {textContent:T.host_title}), f];
   }
   const cat = el("select", {}, ...Object.entries(AWARDS).map(([v,t]) => el("option", {value:v, textContent:t})));
-  const name = el("input", {placeholder:"Name", required:true});
+  const name = el("input", {placeholder:T.name, required:true});
   const main = el("input", {type:"file", accept:"video/*", required:true});
   const chr = el("input", {type:"file", accept:"image/*"});
-  const chrLabel = el("label", {hidden:true}, "Character picture ", chr);
-  const mainText = el("span", {textContent:"Glambot video "});
+  const chrLabel = el("label", {hidden:true}, T.character, chr);
+  const mainText = el("span", {textContent:T.glambot});
   cat.onchange = () => {
     const isVideo = cat.value === "video";
     main.value = ""; main.accept = isVideo ? "video/*" : "image/*";
-    mainText.textContent = isVideo ? "Glambot video " : "Guest photo ";
+    mainText.textContent = isVideo ? T.glambot : T.guest_photo;
     chrLabel.hidden = isVideo; chr.required = !isVideo;
   };
-  const save = el("button", {textContent:"Upload"});
+  const save = el("button", {textContent:T.upload});
   const f = el("form", {}, cat, name, el("label", {}, mainText, main), chrLabel, save);
   f.onsubmit = async ev => {
-    ev.preventDefault(); save.disabled = true; save.textContent = "Uploading…";
+    ev.preventDefault(); save.disabled = true; save.textContent = T.uploading;
     try {
       const [media_url, character_url] = await Promise.all([
         upload(main.files[0]),
         cat.value === "video" ? thumbnail(main.files[0]).then(t => t && upload(t)) : upload(chr.files[0])]);
       const row = {category:cat.value, name:name.value, media_url, character_url};
       check(await db.from("entries").insert(row));
-    } catch (err) { alert("Upload failed: " + err.message); save.disabled = false; save.textContent = "Upload"; }
+    } catch (err) { alert(T.upload_failed + err.message); save.disabled = false; save.textContent = T.upload; }
   };
   const [now, slide] = where(state);
   const btn = (textContent, onclick) => el("button", {textContent, onclick});
   const controls = el("div", {className:"row"},
-    btn("Back", () => move(-1, {state, entries})),
-    btn(slide === "all" ? "Close voting" : "Next", () => move(1, {state, entries})),
-    ...Object.entries(AWARDS).map(([c,t]) => btn("Start " + t, () => go(c, "title"))),
-    btn("Clear all votes", async () => {
-      if (!confirm("Delete every vote?")) return;
+    btn(T.back, () => move(-1, {state, entries})),
+    btn(slide === "all" ? T.close_voting : T.next, () => move(1, {state, entries})),
+    ...Object.entries(AWARDS).map(([c,t]) => btn(T.start_award + t, () => go(c, "title"))),
+    btn(T.clear_votes, async () => {
+      if (!confirm(T.confirm_clear_votes)) return;
       await db.from("votes").delete().not("voter","is",null);
       check(await db.from("state").update({round:state.round+1, phase:"show", reveal:null}).eq("id",1));
     }));
-  const ids = el("textarea", {rows:3, placeholder:"Paste 5-digit employee IDs (commas, spaces or new lines)"});
+  const ids = el("textarea", {rows:3, placeholder:T.ids_placeholder});
   const left = tickets.filter(t => !t.prize).length;
   const lot = el("section", {},
-    el("h2", {textContent:"Lucky draw"}),
-    el("p", {textContent:`${tickets.length} IDs added, ${tickets.length - left} drawn, ${left} left. Press Enter on the notebook to draw.`}), ids,
+    el("h2", {textContent:T.lucky}),
+    el("p", {textContent:T.ids_status(tickets.length, tickets.length - left, left)}), ids,
     el("div", {className:"row"},
-      btn("Add IDs", async () => {
+      btn(T.add_ids, async () => {
         const list = [...new Set(ids.value.match(/\b\d{5}\b/g) || [])];
-        if (!list.length) return alert("No 5-digit IDs found");
+        if (!list.length) return alert(T.no_ids_found);
         const r = await db.from("tickets").upsert(list.map(id => ({id})), {onConflict:"id", ignoreDuplicates:true});
         ids.value = ""; check(r); }),
-      btn("Lucky draw screen", () => go("lottery", "idle")), btn("Draw lucky person", () => draw("lottery", tickets)),
-      btn("Super prize screen", () => go("super", "idle")), btn("Draw SUPER prize", () => draw("super", tickets)),
-      btn("Clear all IDs", async () => { if (confirm("Delete all " + tickets.length + " IDs?"))
+      btn(T.lucky_screen, () => go("lottery", "idle")), btn(T.draw_lucky, () => draw("lottery", tickets)),
+      btn(T.super_screen, () => go("super", "idle")), btn(T.draw_super, () => draw("super", tickets)),
+      btn(T.clear_ids, async () => { if (confirm(T.confirm_clear_ids(tickets.length)))
         check(await db.from("tickets").delete().not("id","is",null)); }),
-      btn("Reset draws", async () => { if (confirm("Make every ID drawable again?"))
+      btn(T.reset_draws, async () => { if (confirm(T.confirm_reset))
         check(await db.from("tickets").update({prize:null, drawn_at:null}).not("prize","is",null)); })));
   const rows = entries.map(e => el("div", {className:"row"},
-    el("span", {textContent:`${AWARDS[e.category]}: ${e.name} (${votes.filter(v => v.entry_id === e.id).length} votes)`}),
-    el("button", {textContent:"Delete", onclick:async () => {
-      if (confirm("Delete " + e.name + "?")) check(await db.from("entries").delete().eq("id", e.id)); }})));
-  return [el("h1", {textContent:"Run the show"}), controls, lot,
-    el("p", {textContent:"On screen: " + (now ? (AWARDS[now] || (now === "super" ? "Super prize" : "Lucky draw")) + ", " + slide : "welcome")}), f, ...rows];
+    el("span", {textContent:`${AWARDS[e.category]}: ${e.name} (${votes.filter(v => v.entry_id === e.id).length} ${T.votes_word})`}),
+    el("button", {textContent:T.delete, onclick:async () => {
+      if (confirm(T.confirm_delete(e.name))) check(await db.from("entries").delete().eq("id", e.id)); }})));
+  return [el("h1", {textContent:T.run_show}), controls, lot,
+    el("p", {textContent:T.on_screen + (now ? (AWARDS[now] || (now === "super" ? T.super_prize : T.lucky)) + ", " + slide : T.welcome)}), f, ...rows];
 }
 
 // Check every second, redraw only on change so videos don’t restart
@@ -316,7 +316,7 @@ async function tick() {
     timers.forEach(clearTimeout); timers = [];
     app.replaceChildren(...view(d).filter(Boolean));
   } catch (err) {
-    app.textContent = "Can’t reach the database: " + err.message; last = "";
+    app.textContent = T.db_error + err.message; last = "";
   } finally { busy = false; }
 }
 onhashchange = () => { app.replaceChildren(); last = ""; tick(); };
